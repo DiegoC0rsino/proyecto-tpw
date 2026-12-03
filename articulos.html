@@ -38,11 +38,34 @@
     </nav>
   </header>
   
-  <main>
-    <section class="grid-productos" id="lista-productos">
-      <noscript><p>Activa JavaScript para ver los productos.</p></noscript>
-    </section>
-  </main>
+<main>
+
+  <!-- NUEVO: BUSCADOR Y FILTRO -->
+  <section class="filtros-productos">
+    <h2>Buscar artículos</h2>
+
+    <input
+      type="text"
+      id="buscar-producto"
+      placeholder="Escribe el nombre del producto..."
+      aria-label="Buscar producto por nombre"
+    >
+
+    <select id="filtro-disponibilidad" aria-label="Filtrar por ubicación">
+      <option value="todos">Todas las ubicaciones</option>
+      <option value="lima">Disponible en Lima</option>
+      <option value="villa">Disponible en Villa María</option>
+    </select>
+
+    <p id="contador-productos" aria-live="polite"></p>
+  </section>
+
+  <!-- AQUÍ SE MOSTRARÁN LOS PRODUCTOS -->
+  <section class="grid-productos" id="lista-productos">
+    <noscript><p>Activa JavaScript para ver los productos.</p></noscript>
+  </section>
+
+</main>
 
 <footer>
     <p class="copys">&copy; <strong>2026 PETSAVING</strong></p>
