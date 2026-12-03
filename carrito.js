@@ -209,6 +209,20 @@ botonContinuar.addEventListener("click", function () {
 formPago.addEventListener("submit", function (evento) {
     evento.preventDefault();
 
+    const carritoActual = obtenerCarrito().map(completarProducto);
+    const stockActual = JSON.parse(localStorage.getItem("stock_productos")) || {};
+
+    carritoActual.forEach(item => {
+        stockActual[item.id] = Math.max(0, item.stock - item.cantidad);
+    });
+
+    localStorage.setItem("stock_productos", JSON.stringify(stockActual));
+    localStorage.setItem("ultima_compra", JSON.stringify({
+        items: carritoActual,
+        total: calcularTotal(),
+        metodo: formPago.querySelector('input[name="metodo-pago"]:checked').value
+    }));
+
     localStorage.removeItem("carrito");
     window.location.href = "gracias-compra.html";
 });
