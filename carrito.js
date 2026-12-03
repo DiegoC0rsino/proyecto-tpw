@@ -205,7 +205,7 @@ botonContinuar.addEventListener("click", function () {
     ventanaPago.showModal();
 });
 
-// "Finalizar compra": vacía el carrito y muestra la página de gracias
+// descontar- descuenta stock
 formPago.addEventListener("submit", function (evento) {
     evento.preventDefault();
 
