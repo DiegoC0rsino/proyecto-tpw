@@ -79,10 +79,30 @@ if (listaProductos) {
     enlace.setAttribute("aria-label", "Ver " + p.nombre);
 
     const foto = crear("img", "foto-producto");
+  // BUSCADOR Y FILTRO DE PRODUCTOS
+
+const listaProductos = document.getElementById("lista-productos");
+const buscarProducto = document.getElementById("buscar-producto");
+const filtroDisponibilidad = document.getElementById("filtro-disponibilidad");
+const contadorProductos = document.getElementById("contador-productos");
+
+// Función para mostrar los productos en pantalla
+function mostrarProductos(lista) {
+  listaProductos.innerHTML = "";
+
+  lista.forEach(function (p) {
+    const tarjeta = crear("article", "tarjeta-producto");
+    const enlace = crear("a", "enlace-producto");
+
+    enlace.href = "producto.html?id=" + encodeURIComponent(p.id);
+    enlace.setAttribute("aria-label", "Ver " + p.nombre);
+
+    const foto = crear("img", "foto-producto");
     foto.src = p.imagen;
     foto.alt = p.alt;
 
     const info = crear("div", "info-producto");
+
     info.append(
       crear("h2", null, p.nombre),
       crear("p", "precio", formatearPrecio(p.precio)),
@@ -93,6 +113,43 @@ if (listaProductos) {
     tarjeta.appendChild(enlace);
     listaProductos.appendChild(tarjeta);
   });
+
+  contadorProductos.textContent =
+    "Productos encontrados: " + lista.length;
+
+  if (lista.length === 0) {
+    listaProductos.appendChild(
+      crear("p", "mensaje-sin-productos", "No encontramos productos.")
+    );
+  }
+}
+
+// Función que aplica los filtros
+function filtrarProductos() {
+  const texto = buscarProducto.value.toLowerCase().trim();
+  const ubicacion = filtroDisponibilidad.value;
+
+  const resultado = productos.filter(function (p) {
+    const coincideNombre = p.nombre.toLowerCase().includes(texto);
+    const disponibilidad = p.disponibilidad.toLowerCase();
+
+    const coincideUbicacion =
+      ubicacion === "todos" ||
+      (ubicacion === "lima" && disponibilidad.includes("lima")) ||
+      (ubicacion === "villa" && disponibilidad.includes("villa"));
+
+    return coincideNombre && coincideUbicacion;
+  });
+
+  mostrarProductos(resultado);
+}
+
+// Comprobamos que estamos en la página de artículos
+if (listaProductos && buscarProducto && filtroDisponibilidad) {
+  buscarProducto.addEventListener("input", filtrarProductos);
+  filtroDisponibilidad.addEventListener("change", filtrarProductos);
+
+  mostrarProductos(productos);
 }
 
 // producto.html: dibuja la ficha del producto y el botón para agregar al carrito
