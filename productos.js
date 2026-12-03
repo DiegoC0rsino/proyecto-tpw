@@ -1,5 +1,6 @@
 
 const productos = [
+  
   {
     id: "raton", 
     nombre: "Raton de juguete",
@@ -56,6 +57,10 @@ const productos = [
   }
 ];
 
+const stockGuardado = JSON.parse(localStorage.getItem("stock_productos")) || {};
+productos.forEach(p => {
+  if (stockGuardado[p.id] !== undefined) p.stock = stockGuardado[p.id];
+});
 
 function crear(etiqueta, clase, texto) {
   const e = document.createElement(etiqueta);
@@ -192,6 +197,13 @@ if (contenedorProducto) {
       alert("Se ha añadido " + p.nombre + " al carrito");
     });
 
+    if (p.stock === 0) {
+  campo.value = 0;
+  campo.disabled = true;
+  boton.disabled = true;
+  boton.textContent = "Sin stock disponible";
+}
+    
     info.append(
         crear("h2", null, p.nombre),
         crear("p", "precio", formatearPrecio(p.precio)),
