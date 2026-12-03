@@ -56,7 +56,7 @@ const productos = [
     stock: 10
   }
 ];
-
+// nuevo inventario carga nuevo stock
 const stockGuardado = JSON.parse(localStorage.getItem("stock_productos")) || {};
 productos.forEach(p => {
   if (stockGuardado[p.id] !== undefined) p.stock = stockGuardado[p.id];
