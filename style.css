@@ -1789,3 +1789,55 @@ body.modo-oscuro .btn-vaciar {
         max-width: 280px;
     }
 }
+/* BUSCADOR Y FILTRO DE PRODUCTOS */
+
+.filtros-productos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    background-color: #dcf4d9;
+    box-shadow: 3px 3px 6px gray;
+}
+
+.filtros-productos h2 {
+    width: 100%;
+    text-align: center;
+    color: #1f627a;
+}
+
+.filtros-productos input,
+.filtros-productos select {
+    padding: 12px;
+    border: 1px solid #28c2c2;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+#contador-productos {
+    width: 100%;
+    text-align: center;
+    font-weight: bold;
+}
+
+.mensaje-sin-productos {
+    text-align: center;
+    font-weight: bold;
+    padding: 20px;
+}
+
+@media (max-width: 600px) {
+    .filtros-productos {
+        flex-direction: column;
+    }
+
+    .filtros-productos input,
+    .filtros-productos select {
+        box-sizing: border-box;
+        width: 100%;
+    }
+}
